@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Sécurité : la page ne peut charger du code et échanger des données qu'avec ce site et les serveurs Firebase de Google -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com; connect-src 'self' https://www.gstatic.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; img-src 'self' data: blob:; style-src 'self'; font-src 'self'; frame-src https://*.firebaseapp.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Repas">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<title>Repas de la semaine</title>
+</head>
+<body>
+
+<!-- Connexion -->
+<section id="v-login" class="login" hidden>
+  <img src="icon-192.png" alt="" class="logo">
+  <h2>Repas de la semaine</h2>
+  <form id="loginForm">
+    <input class="field" type="email" id="email" autocomplete="username" placeholder="Email" required>
+    <input class="field" type="password" id="pw" autocomplete="current-password" placeholder="Mot de passe" required>
+    <button class="btn primary" type="submit">Se connecter</button>
+    <p id="loginErr" class="err"></p>
+  </form>
+</section>
+
+<!-- Semaine -->
+<section id="v-week" hidden>
+  <header class="top">
+    <button class="icon" id="prev" aria-label="Semaine précédente"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button>
+    <h1 id="weekTitle" role="button" tabindex="0" title="Revenir à la semaine en cours"></h1>
+    <button class="icon" id="menuBtn" aria-label="Paramètres"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68 1.65 1.65 0 0 0 10 3.17V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+    <button class="icon" id="next" aria-label="Semaine suivante"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button>
+  </header>
+  <div id="demoBanner" class="banner" hidden>Mode démo : les données restent sur cet appareil.</div>
+  <main>
+    <section id="memo" class="memo">
+      <button id="memoToggle" class="memo-head" type="button" aria-expanded="true">
+        <span>Mémo de la semaine</span>
+        <span id="memoSum" class="muted"></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div id="memoBody">
+        <div id="memoTabs" class="seg" role="tablist"></div>
+        <form id="memoForm" class="memo-add">
+          <input id="memoInput" class="field" autocomplete="off" enterkeyhint="done" maxlength="80">
+          <button class="btn primary" type="submit" aria-label="Ajouter">+</button>
+        </form>
+        <div id="memoReprise"></div>
+        <ul id="memoList" class="memo-list"></ul>
+        <button id="memoClear" class="link" type="button">Retirer les éléments barrés</button>
+      </div>
+    </section>
+    <div id="week"></div>
+  </main>
+</section>
+
+<!-- Mes plats -->
+<section id="v-plats" hidden>
+  <header class="top">
+    <button class="icon back" aria-label="Retour"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button>
+    <h1>Mes plats</h1>
+    <span class="icon"></span>
+  </header>
+  <main>
+    <input class="field" type="search" id="platsSearch" placeholder="Rechercher ou ajouter un plat" autocomplete="off" maxlength="80">
+    <div id="platsNew"></div>
+    <div id="platsList" class="list"></div>
+  </main>
+</section>
+
+<!-- Catégories -->
+<section id="v-cats" hidden>
+  <header class="top">
+    <button class="icon back" aria-label="Retour"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button>
+    <h1>Catégories</h1>
+    <span class="icon"></span>
+  </header>
+  <main>
+    <div id="catsList" class="list"></div>
+    <button class="btn primary" id="newCat">+ Nouvelle catégorie</button>
+  </main>
+</section>
+
+<!-- Feuille du bas (choix de plat, menus…) -->
+<div id="overlay" class="overlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true">
+    <div class="grip"></div>
+    <h3 id="sheetTitle"></h3>
+    <div id="sheetBody" class="sheet-body"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+<p id="fatal" class="fatal" hidden></p>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
