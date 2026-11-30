@@ -1,6 +1,6 @@
 // Permet à l'application de s'ouvrir même sans réseau.
 // Changez le numéro de version à chaque mise à jour des fichiers.
-const CACHE = 'repas-v1';
+const CACHE = 'repas-v2';
 const FICHIERS = ['./', 'index.html', 'style.css', 'app.js', 'config.js', 'manifest.webmanifest',
                   'icon-180.png', 'icon-192.png', 'icon-512.png'];
 

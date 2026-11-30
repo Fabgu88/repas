@@ -49,7 +49,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   padding: calc(env(safe-area-inset-top) + 6px) 10px 6px;
   max-width: 640px; margin: 0 auto;
 }
-#v-plats .top, #v-cats .top { grid-template-columns: 44px 1fr 44px; }
+.top.trois { grid-template-columns: 44px 1fr 44px; }
+.top.semaine { grid-template-columns: 44px 44px 1fr 44px 44px; gap: 0; }
+.top h1.app-title { font-size: 24px; letter-spacing: .02em; }
 .top h1 { font-size: 20px; margin: 0; font-weight: 600; text-align: center; cursor: pointer; }
 .top h1 b { color: var(--accent); font-weight: 600; }
 .icon { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; }
@@ -122,6 +124,52 @@ main { padding: 4px 16px calc(env(safe-area-inset-bottom) + 28px); max-width: 64
 .memo-del { width: 40px; height: 40px; flex: none; font-size: 24px; color: var(--muted); }
 .link { display: block; margin: 10px auto 0; padding: 6px; color: var(--accent); font-size: 15px; }
 #memoReprise .btn { margin: 8px 0 0; font-size: 15px; padding: 11px; }
+
+/* Placards : marqueur 🔥 urgent */
+.memo-feu { width: 40px; height: 40px; flex: none; font-size: 19px; filter: grayscale(1); opacity: .35; }
+.memo-feu.on { filter: none; opacity: 1; }
+.memo-list li.urgent { background: rgba(255, 106, 77, .12); border-radius: 10px; border-bottom-color: transparent; margin-bottom: 2px; }
+.memo-list li.urgent .txt { font-weight: 600; }
+.seg .count.urg { background: rgba(255, 106, 77, .25); }
+.urgent-banner { margin: 0 0 10px; padding: 10px 12px; border-radius: 12px; background: rgba(255, 106, 77, .14); font-size: 15px; line-height: 1.4; }
+
+/* Accueil */
+.home { padding-top: 16px; }
+.tile {
+  display: flex; align-items: center; gap: 14px; width: 100%; margin-bottom: 14px;
+  padding: 20px 16px; border-radius: 18px; background: var(--card); text-align: left;
+}
+.tile-ico { width: 54px; height: 54px; flex: none; border-radius: 14px; background: var(--accent); color: #fff; display: grid; place-items: center; }
+.tile-ico svg { width: 30px; height: 30px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.tile-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.tile-txt b { font-size: 19px; }
+.tile-txt small { font-size: 15px; color: var(--muted); }
+.tile.alerte .tile-txt small { color: var(--accent); font-weight: 600; }
+.chev { font-size: 28px; color: var(--muted); }
+
+/* ToDo */
+#todoAdd { margin: 0 0 6px; }
+.todo { display: flex; align-items: flex-start; gap: 4px; background: var(--card); border-radius: 14px; margin-top: 10px; padding: 6px 10px 6px 4px; }
+.todo-check { width: 44px; height: 44px; flex: none; display: grid; place-items: center; }
+.todo-check .box { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--faint); display: grid; place-items: center; }
+.todo.fait .todo-check .box { background: var(--accent); border-color: var(--accent); }
+.todo.fait .todo-check .box::after { content: ''; width: 5px; height: 10px; border: solid #fff; border-width: 0 2.5px 2.5px 0; transform: translateY(-1px) rotate(45deg); }
+.todo-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; padding: 10px 0 8px; text-align: left; }
+.todo-txt { font-size: 17px; overflow-wrap: anywhere; }
+.todo.fait .todo-txt { text-decoration: line-through; color: var(--muted); }
+.todo-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+.pour { color: #fff; border-radius: 999px; padding: 2px 9px; font-size: 12px; font-weight: 600; }
+.todo-com { font-size: 14px; color: var(--muted); font-style: italic; overflow-wrap: anywhere; white-space: pre-wrap; }
+.faites { margin-top: 18px; }
+.faites-head { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 10px 4px; font-size: 15px; color: var(--muted); font-weight: 600; }
+.faites-head svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
+.faites.open .faites-head svg { transform: rotate(180deg); }
+textarea.field { resize: vertical; font-family: inherit; line-height: 1.4; }
+.sheet .seg { flex-wrap: wrap; }
+
+/* Qui suis-je ? */
+.btn.who { display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 18px; }
+.btn.who.sel { outline: 2px solid var(--accent); }
 
 .person { margin: 6px 0 14px; }
 .person-head { display: flex; align-items: center; gap: 10px; }

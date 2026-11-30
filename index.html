@@ -12,19 +12,19 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Repas">
+<meta name="apple-mobile-web-app-title" content="67+88=5">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="stylesheet" href="style.css">
-<title>Repas de la semaine</title>
+<title>67+88=5</title>
 </head>
 <body>
 
 <!-- Connexion -->
 <section id="v-login" class="login" hidden>
   <img src="icon-192.png" alt="" class="logo">
-  <h2>Repas de la semaine</h2>
+  <h2>67+88=5</h2>
   <form id="loginForm">
     <input class="field" type="email" id="email" autocomplete="username" placeholder="Email" required>
     <input class="field" type="password" id="pw" autocomplete="current-password" placeholder="Mot de passe" required>
@@ -33,19 +33,42 @@
   </form>
 </section>
 
+<!-- Accueil -->
+<section id="v-home" hidden>
+  <header class="top trois">
+    <span class="icon"></span>
+    <h1 class="app-title">67+88=5</h1>
+    <button class="icon menuBtn" aria-label="Paramètres"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68 1.65 1.65 0 0 0 10 3.17V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+  </header>
+  <div class="banner demoBanner" hidden>Mode démo : les données restent sur cet appareil.</div>
+  <main class="home">
+    <button class="tile" id="tileRepas">
+      <span class="tile-ico"><svg viewBox="0 0 24 24"><path d="M3 17h18"/><path d="M5 17a7 7 0 0 1 14 0"/><path d="M12 10V7"/><path d="M10.5 7h3"/></svg></span>
+      <span class="tile-txt"><b>Repas de la semaine</b><small id="tileRepasInfo"></small></span>
+      <span class="chev" aria-hidden="true">›</span>
+    </button>
+    <button class="tile" id="tileTodo">
+      <span class="tile-ico"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.5 1.5L7 5M3.5 12l1.5 1.5L7 11M3.5 18l1.5 1.5L7 17"/></svg></span>
+      <span class="tile-txt"><b>ToDo</b><small id="tileTodoInfo"></small></span>
+      <span class="chev" aria-hidden="true">›</span>
+    </button>
+  </main>
+</section>
+
 <!-- Semaine -->
 <section id="v-week" hidden>
-  <header class="top">
+  <header class="top semaine">
+    <button class="icon homeBtn" aria-label="Accueil"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></button>
     <button class="icon" id="prev" aria-label="Semaine précédente"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button>
     <h1 id="weekTitle" role="button" tabindex="0" title="Revenir à la semaine en cours"></h1>
-    <button class="icon" id="menuBtn" aria-label="Paramètres"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68 1.65 1.65 0 0 0 10 3.17V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
     <button class="icon" id="next" aria-label="Semaine suivante"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button>
+    <button class="icon menuBtn" aria-label="Paramètres"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68 1.65 1.65 0 0 0 10 3.17V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
   </header>
-  <div id="demoBanner" class="banner" hidden>Mode démo : les données restent sur cet appareil.</div>
+  <div class="banner demoBanner" hidden>Mode démo : les données restent sur cet appareil.</div>
   <main>
     <section id="memo" class="memo">
       <button id="memoToggle" class="memo-head" type="button" aria-expanded="true">
-        <span>Mémo de la semaine</span>
+        <span>Placards et courses</span>
         <span id="memoSum" class="muted"></span>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
       </button>
@@ -55,7 +78,6 @@
           <input id="memoInput" class="field" autocomplete="off" enterkeyhint="done" maxlength="80">
           <button class="btn primary" type="submit" aria-label="Ajouter">+</button>
         </form>
-        <div id="memoReprise"></div>
         <ul id="memoList" class="memo-list"></ul>
         <button id="memoClear" class="link" type="button">Retirer les éléments barrés</button>
       </div>
@@ -64,9 +86,25 @@
   </main>
 </section>
 
+<!-- ToDo -->
+<section id="v-todo" hidden>
+  <header class="top trois">
+    <button class="icon homeBtn" aria-label="Accueil"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></button>
+    <h1>ToDo</h1>
+    <button class="icon menuBtn" aria-label="Paramètres"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68 1.65 1.65 0 0 0 10 3.17V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+  </header>
+  <div class="banner demoBanner" hidden>Mode démo : les données restent sur cet appareil.</div>
+  <main>
+    <div id="todoFiltres"></div>
+    <button class="btn primary" id="todoAdd">+ Nouvelle tâche</button>
+    <div id="todoList" class="todo-list"></div>
+    <div id="todoFaites"></div>
+  </main>
+</section>
+
 <!-- Mes plats -->
 <section id="v-plats" hidden>
-  <header class="top">
+  <header class="top trois">
     <button class="icon back" aria-label="Retour"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button>
     <h1>Mes plats</h1>
     <span class="icon"></span>
@@ -80,7 +118,7 @@
 
 <!-- Catégories -->
 <section id="v-cats" hidden>
-  <header class="top">
+  <header class="top trois">
     <button class="icon back" aria-label="Retour"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button>
     <h1>Catégories</h1>
     <span class="icon"></span>
