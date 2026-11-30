@@ -16,7 +16,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 <title>67+88=5</title>
 </head>
 <body>
@@ -141,6 +141,7 @@
 <div id="toast" class="toast" hidden></div>
 <p id="fatal" class="fatal" hidden></p>
 
-<script type="module" src="app.js"></script>
+<!-- Le « ?v=3 » force les téléphones à prendre la nouvelle version (à augmenter à chaque mise à jour) -->
+<script type="module" src="app.js?v=3"></script>
 </body>
 </html>
